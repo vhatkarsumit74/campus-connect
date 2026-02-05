@@ -34,7 +34,6 @@ public class EligibilityMeController {
             throw new IllegalArgumentException("Your profile doesn't have " + exam + " percentile. Update it in /api/me.");
         }
 
-        return eligibilityService.searchEligible(exam, year, percentile)
-                .stream().map(CollegeMapper::toSummary).toList();
+        return eligibilityService.searchEligible(exam, year, percentile);
     }
 }

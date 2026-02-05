@@ -21,9 +21,6 @@ public class EligibilityController {
             @RequestParam short year,
             @RequestParam BigDecimal percentile
     ) {
-        return eligibilityService.searchEligible(exam, year, percentile)
-                .stream()
-                .map(CollegeMapper::toSummary)
-                .toList();
+        return eligibilityService.searchEligible(exam, year, percentile);
     }
 }
